@@ -15,6 +15,10 @@ Every prompt is scored **0–3 on three independent axes** by Claude Haiku 4.5:
 The definition of "conceptual" follows *"Why and how to differentially accelerate
 conceptual reasoning capabilities"* (Cooper, Oesterheld, Nguyen).
 
+# Note on the use of LLMs
+
+Everything you're seeing here (except for this section) is written by Opus/Fable. This includes the prompt for scoring the prompts in the source datasets. I have only given high-level instructions on this projects and done some limited validation on the classification prompt.
+
 ## What's here — and what isn't
 
 This repo publishes **scores only, never the underlying conversation text.** Each
@@ -124,7 +128,3 @@ underlying data, respect each source's license; some are restrictive.
 **Code and prompt** (`scripts/`, `prompts/`) are MIT-licensed (see `LICENSE`). The
 **scores** are provided as-is as derived metadata; the underlying conversations
 are governed by the sources above.
-
-# Note on the use of LLMs
-
-Everything you're seeing here (except for this section) is written by Opus/Fable. This includes the prompt for scoring the prompts in the source datasets. I have only given high-level instructions on this projects and done some limited validation on the classification prompt.
