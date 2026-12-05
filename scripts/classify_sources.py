@@ -146,8 +146,11 @@ def src_prism():
     for b in pq.ParquetFile(f).iter_batches(batch_size=200, columns=cols):
         for r in b.to_pylist():
             # score the human side only (PRISM pairs multiple model candidates per turn)
+            # the HF parquet stores each turn as a JSON string (arrow.json), not a struct
+            history = [json.loads(t) if isinstance(t, str) else t
+                       for t in (r.get("conversation_history") or [])]
             turns = [{"role": "user", "content": t.get("content") or ""}
-                     for t in (r.get("conversation_history") or []) if t.get("role") == "user"]
+                     for t in history if t.get("role") == "user"]
             turns = [t for t in turns if t["content"].strip()]
             if not turns:
                 continue
